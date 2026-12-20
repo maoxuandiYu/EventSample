@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+# Preserve dataset hashes, UTF-8 BOMs and CSV record terminators on every OS.
+*.csv -text whitespace=cr-at-eol
+/vendor/alertsafe/** -text whitespace=cr-at-eol

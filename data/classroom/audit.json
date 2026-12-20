@@ -1,0 +1,23 @@
+[
+  {
+    "hall": "A",
+    "md5": "md5:eabe8edff7c4a6a1d4dd489bba3573bc",
+    "raw_observations": 82420,
+    "days_used": 177,
+    "dst_rows_omitted": 571
+  },
+  {
+    "hall": "B",
+    "md5": "md5:9a0968528bfc252a5270460c05489704",
+    "raw_observations": 78878,
+    "days_used": 207,
+    "dst_rows_omitted": 576
+  },
+  {
+    "hall": "C",
+    "md5": "md5:486f9a65e8a5efb199aa77d0f3dbc59a",
+    "raw_observations": 103915,
+    "days_used": 238,
+    "dst_rows_omitted": 576
+  }
+]

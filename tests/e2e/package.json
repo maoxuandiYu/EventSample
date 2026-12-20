@@ -1,0 +1,7 @@
+{
+  "name": "eventsample-web-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node workbench.cjs" },
+  "devDependencies": { "playwright-core": "1.56.1" }
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>归档工作台 · EventSample</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell nav">
+        <div class="brand"><img src="mark.svg" width="33" height="33" alt="" />EventSample</div>
+        <nav>
+          <button class="selected" id="home">归档工作台</button><button id="manage">规则编辑</button
+          ><button id="runs">运行记录</button>
+        </nav>
+        <div class="push"></div>
+        <span class="online" id="network">连接中</span
+        ><button class="quiet" id="help" data-i="help">使用帮助</button>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="pagehead">
+        <div>
+          <h1>归档工作台</h1>
+          <div class="meta">
+            <span id="filename" class="inline"></span
+            ><span id="sample" class="tag muted">内置样例</span><span class="sep"></span
+            ><label class="inline" title="选择归档日期"
+              ><i data-icon="calendar"></i
+              ><select aria-label="归档日期" id="day"></select></label
+            ><span class="sep"></span><span id="datasetInfo"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="import" data-i="upload">导入数据</button>
+          <div class="drop">
+            <button
+              class="btn accent"
+              id="exports"
+              data-i="download"
+              aria-expanded="false"
+              disabled
+            >
+              导出结果<i data-icon="down"></i>
+            </button>
+            <section id="menu" hidden>
+              <button data-file="sqlite" data-i="database">归档数据库<span>SQLite</span></button>
+              <button data-file="xlsx" data-i="sheet">核验明细<span>Excel</span></button>
+              <button data-file="csv" data-i="file">核验明细<span>CSV</span></button>
+              <button data-file="es" data-i="code">当前结果的规则<span>.es</span></button>
+            </section>
+          </div>
+        </div>
+      </section>
+      <div id="alert" role="alert" hidden></div>
+      <div id="notice" hidden></div>
+      <section class="metrics panel" id="metrics" aria-label="归档结果"></section>
+      <div class="split">
+        <section class="panel chartcard" id="chartcard">
+          <div class="heading">
+            <h2>曲线对比</h2>
+            <select id="point" aria-label="测点"></select>
+            <div class="push"></div>
+            <div class="seg" id="range">
+              <button data-range="all">全天</button><button data-range="focus">局部</button>
+            </div>
+          </div>
+          <div class="legend">
+            <span><b></b>原始读数</span><span><b class="dash"></b>还原读数</span
+            ><span><b class="limit"></b>规则阈值</span><span class="push"></span
+            ><small id="scope"></small>
+          </div>
+          <div
+            id="plot"
+            tabindex="0"
+            role="group"
+            aria-label="时序对比图，可用左右方向键查看相邻采样点"
+          ></div>
+          <div id="cursor" aria-live="polite"></div>
+          <div id="detail"></div>
+        </section>
+        <aside class="panel settings">
+          <div class="heading">
+            <h2>归档策略</h2>
+            <div class="push"></div>
+            <button id="edit" class="link" data-i="code">编辑 DSL</button>
+          </div>
+          <div class="controls">
+            <label for="target">优化目标</label>
+            <select id="target">
+              <option value="shared">共享预算，最小化误差</option>
+              <option value="single">每测点固定预算</option>
+              <option value="quality">限制误差，最小化体积</option>
+            </select>
+            <label id="caplabel" for="amount">每日共享预算</label>
+            <div class="num">
+              <input type="number" id="amount" step="1" value="432" min="1" max="65535" /><span
+                id="unit"
+                >B</span
+              >
+            </div>
+          </div>
+          <div class="subhead">
+            <strong>业务规则 <small id="count"></small></strong
+            ><button id="ruleEdit" class="link" data-i="sliders">配置</button>
+          </div>
+          <div id="rulelist"></div>
+          <div class="foot">
+            <button id="run" class="btn accent" data-i="play">运行归档</button>
+          </div>
+        </aside>
+      </div>
+      <section class="panel bottom">
+        <div class="tabs">
+          <button data-pane="details" class="active">核验明细</button
+          ><button data-pane="share">空间分配</button><button data-pane="diff">变更对比</button
+          ><span class="push"></span>
+          <div id="filterbox"></div>
+        </div>
+        <div id="table"></div>
+      </section>
+      <footer>
+        EventSample <span>·</span> 仅在本机处理 <span>·</span> 归档载荷不含数据库页与公共元数据
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="d-head">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" class="icon" aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div id="dcontent"></div>
+      <div id="dmsg" role="alert" hidden></div>
+      <div id="dbottom"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
